@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudWise | Cloud Cost Optimizer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>CloudWise</h1>
+            <p>Smart Cloud Cost Optimizer and Recommendation System</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#analysis">Workload Analysis</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#compare">Compare Scenarios</a>
+        <a href="#decisions">How We Decide</a>
+    </nav>
+
+    <main>
+
+        <section id="home" class="welcome">
+            <h2>Welcome to CloudWise</h2>
+            <p>
+                Analyze your workload, compare cloud costs,
+                simulate elasticity and find a suitable cloud solution.
+            </p>
+        </section>
+
+        <section id="analysis" class="section">
+            <h2>Workload Analysis</h2>
+
+            <form id="workloadForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="users">Number of Users</label>
+                        <input type="number" id="users" min="1"
+                            value="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storage">Storage (GB)</label>
+                        <input type="number" id="storage" min="0"
+                            value="50" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transfer">Data Transfer Out (GB)</label>
+                        <input type="number" id="transfer" min="0"
+                            value="100" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="osControl">Need OS-Level Control?</label>
+                        <select id="osControl">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="campusData">
+                            Must Data Stay on Campus?
+                        </label>
+                        <select id="campusData">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trafficTemplate">Traffic Template</label>
+                        <select id="trafficTemplate">
+                            <option value="college">College ERP</option>
+                            <option value="food">Food Delivery</option>
+                            <option value="custom">Custom Traffic</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="customTraffic">
+                        Custom Traffic (24 values, comma-separated)
+                    </label>
+
+                    <textarea id="customTraffic"
+                        rows="4"
+                        placeholder="Example: 20,30,40,... (24 values)"
+                        disabled></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Analyze Workload
+                </button>
+
+            </form>
+        </section>
+
+        <section id="dashboard" class="section">
+            <h2>Analysis Dashboard</h2>
+
+            <div id="summaryCards" class="summary-grid">
+
+                <div class="summary-card">
+                    <h3>Service Model</h3>
+                    <p id="serviceResult">-</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Deployment Model</h3>
+                    <p id="deploymentResult">-</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Lowest Monthly Cost</h3>
+                    <p id="lowestCost">-</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Scaling Savings</h3>
+                    <p id="scalingSavings">-</p>
+                </div>
+
+            </div>
+
+            <div id="results" class="results-area">
+                <p>Submit your workload to view results.</p>
+            </div>
+
+            <button id="saveScenario" class="primary-btn" disabled>
+                Save Scenario
+            </button>
+
+            <p id="saveMessage"></p>
+
+            <div id="shareLink"></div>
+
+            <h3>Monthly Cloud Cost Comparison</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cloud Model</th>
+                            <th>Compute</th>
+                            <th>Storage</th>
+                            <th>Transfer</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="costTable">
+                        <tr>
+                            <td colspan="5">No results yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Elasticity Simulation</h3>
+
+            <div id="scalingResults"></div>
+
+            <div class="chart-container">
+                <canvas id="trafficChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="scalingChart"></canvas>
+            </div>
+
+        </section>
+
+        <section id="compare" class="section">
+            <h2>Compare Saved Scenarios</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="scenario1">First Scenario ID</label>
+                    <input type="text" id="scenario1"
+                        placeholder="Enter first scenario ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="scenario2">Second Scenario ID</label>
+                    <input type="text" id="scenario2"
+                        placeholder="Enter second scenario ID">
+                </div>
+
+            </div>
+
+            <button id="compareBtn" class="primary-btn">
+                Compare Scenarios
+            </button>
+
+            <div id="comparisonResults"></div>
+        </section>
+
+        <section id="decisions" class="section">
+            <h2>How We Decide</h2>
+
+            <div class="decision-card">
+                <h3>Service Model Selection</h3>
+
+                <ul>
+                    <li>
+                        IaaS is recommended when OS-level control is required.
+                    </li>
+                    <li>
+                        PaaS is recommended when OS-level control is not required.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="decision-card">
+                <h3>Deployment Model Selection</h3>
+
+                <ul>
+                    <li>
+                        Private Cloud is recommended when data must stay on campus.
+                    </li>
+                    <li>
+                        Public Cloud is recommended when data does not need
+                        to stay on campus.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="decision-card">
+                <h3>Cost and Scaling</h3>
+
+                <ul>
+                    <li>Number of users affects SaaS subscription cost.</li>
+                    <li>Traffic determines compute and instance requirements.</li>
+                    <li>Storage is charged per GB-month.</li>
+                    <li>Data transfer is charged per GB.</li>
+                    <li>
+                        Scaling simulation uses 70% target utilization
+                        and a one-hour scale-up delay.
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CloudWise | Fundamental Cloud Computing | Problem Statement 2</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
